@@ -97,9 +97,13 @@ def read_sales(
         
     return query.order_by(Sale.sale_date.desc()).offset(skip).limit(limit).all()
 
+from datetime import date, datetime
+import pytz
+
 @router.get("/dashboard", response_model=DashboardStats)
 def get_dashboard_stats(db: Session = Depends(get_db)):
-    today = date.today()
+    ist = pytz.timezone('Asia/Kolkata')
+    today = datetime.now(ist).date()
     
     # Sales Stats
     def get_sales_sum(query_filter):

@@ -48,7 +48,9 @@ def download_backup():
     backup_dir = app_settings.DATA_DIR / "backups"
     os.makedirs(backup_dir, exist_ok=True)
     
-    backup_filename = f"backup_vision_point_{datetime.now().strftime('%Y%m%d_%H%M%S')}.db"
+    import pytz
+    ist = pytz.timezone('Asia/Kolkata')
+    backup_filename = f"backup_vision_point_{datetime.now(ist).strftime('%Y%m%d_%H%M%S')}.db"
     backup_path = backup_dir / backup_filename
     
     shutil.copy2(db_path, backup_path)
